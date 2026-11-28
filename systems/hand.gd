@@ -34,8 +34,8 @@ func shuffle() -> void:
 	_tiles.shuffle()
 	changed.emit()
 
-func draw_tiles(bag:TileBag, count:int = max_hand_size) -> void:
+func draw_tiles(bag:TileBag, count:int = max_hand_size, max_size:int=max_hand_size) -> void:
 	var tiles:Array[Tile] = []
-	for i:int in range(_tiles.size(), min(_tiles.size()+count, max_hand_size)):
+	for i:int in range(_tiles.size(), min(_tiles.size()+count, max_size)):
 		tiles.append(bag.get_tile())
 	add_bulk(tiles)

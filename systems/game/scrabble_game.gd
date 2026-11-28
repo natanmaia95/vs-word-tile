@@ -23,7 +23,8 @@ func initialize() -> void:
 	hand.draw_tiles(bag)
 
 func draw_tiles(count:int = hand.max_hand_size) -> void:
-	hand.draw_tiles(bag, count)
+	var temporary_tiles:Dictionary[Vector2i, Tile] = board.get_temporary_tiles()
+	hand.draw_tiles(bag, count, hand.max_hand_size - temporary_tiles.keys().size())
 
 func player_place_tile(pos:Vector2i, tile:Tile) -> bool: # True if all tiles pass
 	tile.placement = Tile.Placement.TEMPORARY
