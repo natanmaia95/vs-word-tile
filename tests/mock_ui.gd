@@ -6,9 +6,9 @@ extends Control
 @onready var remove_tiles_button:TextureButton = find_child("RemoveTilesButton")
 @onready var hand_container:HBoxContainer = find_child("HandContainer")
 @onready var score_label:Label = find_child("Score")
-@onready var time_label:Label = find_child("Time")
+@onready var time_label:Label = find_child("GameTimeLabel")
 @onready var tiles_label:Label = find_child("TilesLeft")
-@onready var game_time:Timer = find_child("Timer")
+@onready var game_time:Timer = find_child("GameTimer")
 @onready var discard:Control = find_child("Discard")
 var time_left:int = 60*5 # 5 minute timer. Should this be in game? Maybe, I donno.
 

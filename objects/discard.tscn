@@ -10,7 +10,7 @@ signal discarded(tile:Tile)
 signal done()
 
 @onready var animation_tree: AnimationTree = find_child(\"AnimationTree\")
-@onready var chew_timer:Timer = find_child(\"Timer\")
+@onready var chew_timer:Timer = find_child(\"DiscardTimer\")
 
 func _ready() -> void:
 	chew_timer.timeout.connect(func() -> void:
@@ -181,5 +181,6 @@ tree_root = SubResource("AnimationNodeStateMachine_3eav7")
 anim_player = NodePath("../AnimationPlayer")
 script = SubResource("GDScript_rvx83")
 
-[node name="Timer" type="Timer" parent="." unique_id=1548257078]
+[node name="DiscardTimer" type="Timer" parent="." unique_id=1548257078]
 wait_time = 3.0
+one_shot = true

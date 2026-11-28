@@ -179,7 +179,7 @@ text = "Score
 0"
 label_settings = SubResource("LabelSettings_3eav7")
 
-[node name="Time" type="Label" parent="MarginContainer" unique_id=1885838529]
+[node name="GameTimeLabel" type="Label" parent="MarginContainer" unique_id=1885838529]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
@@ -197,4 +197,4 @@ text = "Tiles
 label_settings = SubResource("LabelSettings_3eav7")
 horizontal_alignment = 2
 
-[node name="Timer" type="Timer" parent="." unique_id=1418386123]
+[node name="GameTimer" type="Timer" parent="." unique_id=1418386123]
