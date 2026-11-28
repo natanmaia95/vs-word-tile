@@ -7,6 +7,7 @@ extends Control
 @onready var hand_container:HBoxContainer = find_child("HandContainer")
 @onready var score_label:Label = find_child("Score")
 @onready var time_label:Label = find_child("Time")
+@onready var tiles_label:Label = find_child("TilesLeft")
 @onready var game_time:Timer = find_child("Timer")
 var time_left:int = 60*5 # 5 minute timer. Should this be in game? Maybe, I donno.
 
@@ -35,3 +36,8 @@ func _ready() -> void:
 		@warning_ignore("integer_division")
 		time_label.text = "Time\n%02d:%02d" % [time_left / 60, time_left % 60]
 	)
+	game.bag.changed.connect(update_tile_count)
+	update_tile_count()
+
+func update_tile_count() -> void:
+	tiles_label.text = "Tiles\n%03d" % [game.bag.get_tile_count()]

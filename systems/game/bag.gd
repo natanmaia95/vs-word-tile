@@ -20,3 +20,6 @@ func get_tile() -> Tile:
 func add_tile(tile:Tile) -> void:
 	_tiles.append(tile)
 	changed.emit()
+
+func get_tile_count() -> int:
+	return _tiles.size()

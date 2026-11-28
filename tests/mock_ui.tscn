@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://ca3xkh0stq2ih" path="res://tests/hand_container.gd" id="4_kx1be"]
 [ext_resource type="PackedScene" uid="uid://cnle4as37kyhs" path="res://objects/remove_tiles_button.tscn" id="7_lflfk"]
 [ext_resource type="FontFile" uid="uid://bv5tv5405slr1" path="res://fonts/Torque Sense.otf" id="8_v2ao5"]
+[ext_resource type="Texture2D" uid="uid://641pjptj6gk4" path="res://assets/monster.svg" id="9_eqx46"]
 
 [sub_resource type="Resource" id="Resource_jgpj5"]
 script = ExtResource("2_kx1be")
@@ -92,6 +93,11 @@ script = ExtResource("1_sqe0u")
 [node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=945062075]
 layout_mode = 2
 
+[node name="Control2" type="Control" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=456337779]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+
 [node name="ShuffleButton" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1111841452 instance=ExtResource("4_fva3n")]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -136,6 +142,24 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
+[node name="Control" type="Control" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1505680167]
+custom_minimum_size = Vector2(64, 64)
+custom_maximum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer/HBoxContainer/Control" unique_id=1723596676]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -128.0
+offset_right = 128.0
+grow_vertical = 0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture = ExtResource("9_eqx46")
+stretch_mode = 3
+
 [node name="Player2" type="CenterContainer" parent="HBoxContainer" unique_id=394896204]
 layout_mode = 2
 
@@ -176,6 +200,15 @@ size_flags_horizontal = 8
 size_flags_vertical = 0
 text = "Time
 05:00"
+label_settings = SubResource("LabelSettings_3eav7")
+horizontal_alignment = 2
+
+[node name="TilesLeft" type="Label" parent="MarginContainer" unique_id=1765183543]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "Tiles
+0"
 label_settings = SubResource("LabelSettings_3eav7")
 horizontal_alignment = 2
 
