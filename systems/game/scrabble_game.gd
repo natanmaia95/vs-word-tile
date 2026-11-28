@@ -1,6 +1,11 @@
 class_name ScrabbleGame
 extends Resource
+signal score_updated(new_score:int)
 
+var score:int = 0:
+	set(new):
+		score = new
+		score_updated.emit(score)
 
 var hand:Hand
 var bag : TileBag
@@ -25,13 +30,22 @@ func player_place_tile(pos:Vector2i, tile:Tile) -> bool: # True if all tiles pas
 	board.set_tile(pos, tile)
 	var failed_check = false
 	var temporary_tiles = board.get_temporary_tiles()
+	var scored_tiles:Dictionary[Vector2i, Tile]
 	for coord:Vector2i in temporary_tiles.keys():
 		var word_check:Array = _check_for_new_word(coord)
+		scored_tiles.merge(word_check[3])
+		scored_tiles.merge(word_check[4])
 		if not word_check[0]:
 			failed_check = true
 			
 	# Submit the tiles if we're all passed!
 	if not failed_check:
+		var points:int = 0
+		for coord:Vector2i in scored_tiles.keys():
+			var scored_tile:Tile = scored_tiles[coord]
+			points += scored_tile.points
+		print("Scored ",points," points!")
+		score += points
 		for coord:Vector2i in temporary_tiles.keys():
 			var temp_tile:Tile = temporary_tiles[coord]
 			temp_tile.placement = Tile.Placement.SUBMITTED
@@ -106,4 +120,4 @@ func _check_for_new_word(pos:Vector2i) -> Array:
 						and (!horizontal_required or (horizontal_required and not horizontal_words.is_empty()))
 	if passes_check and (not horizontal_required and not vertical_required):
 		passes_check = false
-	return [passes_check, horizontal_words, vertical_words]
+	return [passes_check, horizontal_words, vertical_words, horizontal_data, vertical_data]

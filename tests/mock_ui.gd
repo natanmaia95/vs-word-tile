@@ -5,6 +5,10 @@ extends Control
 @onready var shuffle_button:TextureButton = find_child("ShuffleButton")
 @onready var remove_tiles_button:TextureButton = find_child("RemoveTilesButton")
 @onready var hand_container:HBoxContainer = find_child("HandContainer")
+@onready var score_label:Label = find_child("Score")
+@onready var time_label:Label = find_child("Time")
+@onready var game_time:Timer = find_child("Timer")
+var time_left:int = 60*5 # 5 minute timer. Should this be in game? Maybe, I donno.
 
 func _ready() -> void:
 	game.initialize()
@@ -21,4 +25,13 @@ func _ready() -> void:
 			emptied_tiles[coord] = null
 		game.board.set_tiles(emptied_tiles)
 		game.hand.add_bulk(temp_tiles.values())
+	)
+	game.score_updated.connect(func(score:int) -> void:
+		score_label.text = "Score\n%05d" % score
+	)
+	game_time.start()
+	game_time.timeout.connect(func() -> void:
+		time_left -= 1
+		@warning_ignore("integer_division")
+		time_label.text = "Time\n%02d:%02d" % [time_left / 60, time_left % 60]
 	)

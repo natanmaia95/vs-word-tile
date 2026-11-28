@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://ds8omu6g4wqyo" path="res://objects/visual_tile.tscn" id="4_jgpj5"]
 [ext_resource type="Script" uid="uid://ca3xkh0stq2ih" path="res://tests/hand_container.gd" id="4_kx1be"]
 [ext_resource type="PackedScene" uid="uid://cnle4as37kyhs" path="res://objects/remove_tiles_button.tscn" id="7_lflfk"]
+[ext_resource type="FontFile" uid="uid://bv5tv5405slr1" path="res://fonts/Torque Sense.otf" id="8_v2ao5"]
 
 [sub_resource type="Resource" id="Resource_jgpj5"]
 script = ExtResource("2_kx1be")
@@ -44,6 +45,10 @@ corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
 
+[sub_resource type="LabelSettings" id="LabelSettings_3eav7"]
+font = ExtResource("8_v2ao5")
+font_size = 42
+
 [node name="MockUI" type="Control" unique_id=116574851]
 layout_mode = 3
 anchors_preset = 15
@@ -66,6 +71,7 @@ alignment = 1
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1471967543]
 layout_mode = 2
 theme_override_constants/separation = 32
+alignment = 1
 
 [node name="Player" type="CenterContainer" parent="HBoxContainer/VBoxContainer" unique_id=1440366223]
 layout_mode = 2
@@ -142,3 +148,35 @@ theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
 columns = 9
 script = ExtResource("1_sqe0u")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1143003246]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Score" type="Label" parent="MarginContainer" unique_id=957491605]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "Score
+0"
+label_settings = SubResource("LabelSettings_3eav7")
+
+[node name="Time" type="Label" parent="MarginContainer" unique_id=1885838529]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "Time
+05:00"
+label_settings = SubResource("LabelSettings_3eav7")
+horizontal_alignment = 2
+
+[node name="Timer" type="Timer" parent="." unique_id=1418386123]
