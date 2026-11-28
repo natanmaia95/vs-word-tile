@@ -9,6 +9,7 @@ extends Control
 @onready var time_label:Label = find_child("Time")
 @onready var tiles_label:Label = find_child("TilesLeft")
 @onready var game_time:Timer = find_child("Timer")
+@onready var discard:Control = find_child("Discard")
 var time_left:int = 60*5 # 5 minute timer. Should this be in game? Maybe, I donno.
 
 func _ready() -> void:
@@ -38,6 +39,9 @@ func _ready() -> void:
 	)
 	game.bag.changed.connect(update_tile_count)
 	update_tile_count()
+	discard.done.connect(func() -> void:
+		game.draw_tiles()
+	)
 
 func update_tile_count() -> void:
 	tiles_label.text = "Tiles\n%03d" % [game.bag.get_tile_count()]

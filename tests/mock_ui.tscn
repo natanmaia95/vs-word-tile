@@ -7,8 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://ds8omu6g4wqyo" path="res://objects/visual_tile.tscn" id="4_jgpj5"]
 [ext_resource type="Script" uid="uid://ca3xkh0stq2ih" path="res://tests/hand_container.gd" id="4_kx1be"]
 [ext_resource type="PackedScene" uid="uid://cnle4as37kyhs" path="res://objects/remove_tiles_button.tscn" id="7_lflfk"]
+[ext_resource type="PackedScene" uid="uid://ciar7qoqyn7yg" path="res://objects/discard.tscn" id="8_eqx46"]
 [ext_resource type="FontFile" uid="uid://bv5tv5405slr1" path="res://fonts/Torque Sense.otf" id="8_v2ao5"]
-[ext_resource type="Texture2D" uid="uid://641pjptj6gk4" path="res://assets/monster.svg" id="9_eqx46"]
 
 [sub_resource type="Resource" id="Resource_jgpj5"]
 script = ExtResource("2_kx1be")
@@ -142,23 +142,8 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="Control" type="Control" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1505680167]
-custom_minimum_size = Vector2(64, 64)
-custom_maximum_size = Vector2(64, 64)
+[node name="Discard" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1417175075 instance=ExtResource("8_eqx46")]
 layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer/HBoxContainer/Control" unique_id=1723596676]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -128.0
-offset_right = 128.0
-grow_vertical = 0
-size_flags_horizontal = 8
-size_flags_vertical = 8
-texture = ExtResource("9_eqx46")
-stretch_mode = 3
 
 [node name="Player2" type="CenterContainer" parent="HBoxContainer" unique_id=394896204]
 layout_mode = 2
