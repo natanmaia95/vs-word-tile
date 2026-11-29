@@ -140,7 +140,7 @@ advance_expression = "not chewing"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_3eav7"]
 states/chewing/node = SubResource("AnimationNodeAnimation_idqss")
-states/chewing/position = Vector2(612, 122)
+states/chewing/position = Vector2(593, 101)
 states/waiting/node = SubResource("AnimationNodeAnimation_m0m16")
 states/waiting/position = Vector2(386, 101)
 transitions = ["Start", "waiting", SubResource("AnimationNodeStateMachineTransition_stf07"), "waiting", "chewing", SubResource("AnimationNodeStateMachineTransition_vrsn7"), "chewing", "waiting", SubResource("AnimationNodeStateMachineTransition_e7per")]

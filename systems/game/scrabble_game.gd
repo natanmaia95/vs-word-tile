@@ -18,7 +18,9 @@ func initialize() -> void:
 	
 	distro = OfficialEnglishDistribution.new()
 	bag = distro.get_bag()
-	
+	bag.emptied.connect(func() -> void:
+		bag.fill_from(distro.get_bag())
+	)
 	hand = Hand.new()
 	hand.draw_tiles(bag)
 
