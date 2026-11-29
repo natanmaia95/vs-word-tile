@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://cj1bi2xi37scb"]
+
+[ext_resource type="FontFile" uid="uid://bv5tv5405slr1" path="res://fonts/Torque Sense.otf" id="1_26ogj"]
+
+[resource]
+font = ExtResource("1_26ogj")
+font_size = 42

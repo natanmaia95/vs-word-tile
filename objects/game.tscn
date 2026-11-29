@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://ds8omu6g4wqyo" path="res://objects/visual_tile.tscn" id="6_y044q"]
 [ext_resource type="PackedScene" uid="uid://cnle4as37kyhs" path="res://objects/remove_tiles_button.tscn" id="7_sgr4g"]
 [ext_resource type="PackedScene" uid="uid://ciar7qoqyn7yg" path="res://objects/discard.tscn" id="8_lokvj"]
-[ext_resource type="FontFile" uid="uid://bv5tv5405slr1" path="res://fonts/Torque Sense.otf" id="9_dk2s8"]
+[ext_resource type="LabelSettings" uid="uid://cj1bi2xi37scb" path="res://resources/chonky_label.tres" id="9_e8ttj"]
 
 [sub_resource type="Resource" id="Resource_jgpj5"]
 script = ExtResource("2_j8nmm")
@@ -40,15 +40,11 @@ border_width_left = 5
 border_width_top = 5
 border_width_right = 5
 border_width_bottom = 5
-border_color = Color(0.2901961, 0.8901961, 0.7490196, 1)
+border_color = Color(0.3647059, 0.31764707, 0.84313726, 1)
 corner_radius_top_left = 14
 corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
-
-[sub_resource type="LabelSettings" id="LabelSettings_3eav7"]
-font = ExtResource("9_dk2s8")
-font_size = 42
 
 [node name="Game" type="Control" unique_id=116574851]
 layout_mode = 3
@@ -177,7 +173,7 @@ size_flags_horizontal = 0
 size_flags_vertical = 0
 text = "Score
 0"
-label_settings = SubResource("LabelSettings_3eav7")
+label_settings = ExtResource("9_e8ttj")
 
 [node name="GameTimeLabel" type="Label" parent="MarginContainer" unique_id=1885838529]
 layout_mode = 2
@@ -185,7 +181,7 @@ size_flags_horizontal = 8
 size_flags_vertical = 0
 text = "Time
 05:00"
-label_settings = SubResource("LabelSettings_3eav7")
+label_settings = ExtResource("9_e8ttj")
 horizontal_alignment = 2
 
 [node name="TilesLeft" type="Label" parent="MarginContainer" unique_id=1765183543]
@@ -194,7 +190,7 @@ size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "Tiles
 0"
-label_settings = SubResource("LabelSettings_3eav7")
+label_settings = ExtResource("9_e8ttj")
 horizontal_alignment = 2
 
 [node name="GameTimer" type="Timer" parent="." unique_id=1418386123]
