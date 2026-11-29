@@ -18,7 +18,7 @@ void fragment() {
 	uv = fract(uv);
 	
 	float mask = texture(background_image, uv).r;
-	for (int i = 0; i< steps; i++) {
+	for (int i = 0; i< steps-1; i++) {
 		float y = float(i)/float(steps*3);
 		mask += texture(background_image, fract(uv+vec2(0,y))).r;
 	}

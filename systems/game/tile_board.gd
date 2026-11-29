@@ -28,7 +28,7 @@ func get_temporary_tiles() -> Dictionary[Vector2i, Tile]:
 func set_starting_word(distro:Distribution) -> void:
 	var starting_word:String = ""
 	var words:Array = distro.word_list.split("\n") as Array
-	while starting_word.length() > size or starting_word.length() < 4:
+	while starting_word.length() > size or starting_word.length() != 5:
 		starting_word = words.pick_random().to_upper()
 		
 	print_debug("Found starting word ", starting_word)

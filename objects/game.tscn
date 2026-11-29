@@ -15,36 +15,38 @@ script = ExtResource("2_j8nmm")
 metadata/_custom_type_script = "uid://b5j70waqhkg5e"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3eav7"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
 bg_color = Color(0.11764706, 0.101960786, 0.1254902, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
 border_color = Color(0.3647059, 0.31764707, 0.84313726, 1)
 corner_radius_top_left = 14
 corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
+expand_margin_left = 12.0
+expand_margin_top = 12.0
+expand_margin_right = 12.0
+expand_margin_bottom = 12.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jgpj5"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 12.0
+content_margin_bottom = 0.0
 bg_color = Color(0.11764706, 0.101960786, 0.1254902, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
 border_color = Color(0.3647059, 0.31764707, 0.84313726, 1)
-corner_radius_top_left = 14
-corner_radius_top_right = 14
-corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+expand_margin_top = 12.0
+expand_margin_bottom = 12.0
 
 [node name="Game" type="Control" unique_id=116574851]
 layout_mode = 3
@@ -111,33 +113,31 @@ layout_mode = 2
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_jgpj5")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer" unique_id=609879894]
-layout_mode = 2
-
-[node name="HandContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer" unique_id=1401861399]
+[node name="HandContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer" unique_id=1401861399]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_constants/separation = 0
 script = ExtResource("5_kacia")
 
-[node name="VisualTile" parent="HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/HandContainer" unique_id=348209479 instance=ExtResource("6_y044q")]
+[node name="VisualTile" parent="HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/HandContainer" unique_id=348209479 instance=ExtResource("6_y044q")]
 layout_mode = 2
 
-[node name="VisualTile2" parent="HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/HandContainer" unique_id=544510574 instance=ExtResource("6_y044q")]
+[node name="VisualTile2" parent="HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/HandContainer" unique_id=544510574 instance=ExtResource("6_y044q")]
 layout_mode = 2
 
-[node name="VisualTile3" parent="HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/HandContainer" unique_id=147743 instance=ExtResource("6_y044q")]
+[node name="VisualTile3" parent="HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/HandContainer" unique_id=147743 instance=ExtResource("6_y044q")]
 layout_mode = 2
 
-[node name="VisualTile4" parent="HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/HandContainer" unique_id=2123774202 instance=ExtResource("6_y044q")]
+[node name="VisualTile4" parent="HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/HandContainer" unique_id=2123774202 instance=ExtResource("6_y044q")]
 layout_mode = 2
 
-[node name="VisualTile5" parent="HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/HandContainer" unique_id=2017626980 instance=ExtResource("6_y044q")]
+[node name="VisualTile5" parent="HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/HandContainer" unique_id=2017626980 instance=ExtResource("6_y044q")]
 layout_mode = 2
 
-[node name="VisualTile6" parent="HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/HandContainer" unique_id=167558328 instance=ExtResource("6_y044q")]
+[node name="VisualTile6" parent="HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/HandContainer" unique_id=167558328 instance=ExtResource("6_y044q")]
 layout_mode = 2
 
-[node name="VisualTile7" parent="HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/HBoxContainer/HandContainer" unique_id=1905638188 instance=ExtResource("6_y044q")]
+[node name="VisualTile7" parent="HBoxContainer/VBoxContainer/HBoxContainer/PanelContainer/HandContainer" unique_id=1905638188 instance=ExtResource("6_y044q")]
 layout_mode = 2
 
 [node name="RemoveTilesButton" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=790427307 instance=ExtResource("7_sgr4g")]

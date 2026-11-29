@@ -4,13 +4,33 @@
 script/source = "extends Control
 const GAME = preload(\"uid://xq3x136vosno\")
 
-@onready var play_button: Button = $MarginContainer/VBoxContainer/PlayButton
+@onready var play_button: Button = %PlayButton
 
 func _ready() -> void:
 	play_button.pressed.connect(func() -> void:
 		Main.set_scene(GAME.instantiate())
 	)
 "
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57rgk"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0.11764706, 0.101960786, 0.1254902, 1)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(0.3647059, 0.31764707, 0.84313726, 1)
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+expand_margin_left = 2175.0
+expand_margin_top = 1180.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_57rgk"]
+font_size = 128
 
 [node name="MainMenu" type="Control" unique_id=1391181680]
 layout_mode = 3
@@ -28,16 +48,38 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 24
-theme_override_constants/margin_top = 24
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1368289198]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=991404245]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HBoxContainer" unique_id=1459652611]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel" type="PanelContainer" parent="MarginContainer/HBoxContainer/MarginContainer" unique_id=1964080808]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_57rgk")
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/MarginContainer/Panel" unique_id=223749225]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Legally Distinct
+Word Tile Game"
+label_settings = SubResource("LabelSettings_57rgk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1368289198]
 layout_mode = 2
 size_flags_horizontal = 8
-size_flags_vertical = 4
+size_flags_vertical = 8
 
-[node name="PlayButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1607652520]
+[node name="PlayButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1607652520]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Play"
