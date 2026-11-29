@@ -82,7 +82,7 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/normal_font_size = 48
 bbcode_enabled = true
-text = "A game by Nat & Caaz"
+text = "A game by [color=#4ae3bf][url=https://nate-the-bard.itch.io]Nat[/url][/color] & [color=#4ae3bf][url=caaz.me]Caaz[/url][/color]"
 fit_content = true
 vertical_alignment = 2
 
