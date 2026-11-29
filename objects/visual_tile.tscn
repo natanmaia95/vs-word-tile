@@ -765,6 +765,9 @@ shader_parameter/line_c = Color(0.11764706, 0.101960786, 0.1254902, 1)
 font = ExtResource("2_1xr65")
 font_size = 32
 
+[sub_resource type="LabelSettings" id="LabelSettings_1xr65"]
+font_size = 14
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1ix5a"]
 animation = &"copy"
 
@@ -907,7 +910,7 @@ graph_offset = Vector2(66, -142)
 [sub_resource type="GDScript" id="GDScript_2p2qv"]
 script/source = "extends AnimationTree
 @export var is_copy:bool = false
-var placement:int
+@export var placement:int
 "
 
 [sub_resource type="GDScript" id="GDScript_3eav7"]
@@ -956,9 +959,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 11
+theme_override_constants/margin_left = 9
 theme_override_constants/margin_top = 7
-theme_override_constants/margin_right = 11
+theme_override_constants/margin_right = 9
 theme_override_constants/margin_bottom = 7
 
 [node name="Letter" type="Label" parent="Panel/MarginContainer" unique_id=21483409]
@@ -981,12 +984,14 @@ layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "5"
+label_settings = SubResource("LabelSettings_1xr65")
 horizontal_alignment = 2
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=341883605]
 tree_root = SubResource("AnimationNodeStateMachine_1xr65")
 anim_player = NodePath("../AnimationPlayer")
 script = SubResource("GDScript_2p2qv")
+placement = 2
 
 [node name="VisualManager" type="Node" parent="." unique_id=1638780769]
 script = SubResource("GDScript_3eav7")

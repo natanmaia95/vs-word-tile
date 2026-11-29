@@ -60,36 +60,29 @@ game = SubResource("Resource_jgpj5")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=276797559]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -382.0
-offset_top = -64.0
-offset_right = 382.0
-offset_bottom = 64.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1471967543]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 32
 alignment = 1
 
-[node name="Player" type="CenterContainer" parent="HBoxContainer/VBoxContainer" unique_id=1440366223]
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer/VBoxContainer" unique_id=1730240069]
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer/VBoxContainer/Player" unique_id=1730240069]
-layout_mode = 2
 mouse_filter = 1
 theme_override_styles/panel = SubResource("StyleBoxFlat_3eav7")
 
-[node name="GridContainer" type="GridContainer" parent="HBoxContainer/VBoxContainer/Player/PanelContainer" unique_id=1589850527]
+[node name="GridContainer" type="GridContainer" parent="HBoxContainer/VBoxContainer/PanelContainer" unique_id=1589850527]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
 columns = 7
@@ -97,6 +90,8 @@ script = ExtResource("3_e8ttj")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer" unique_id=945062075]
 layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
 
 [node name="Control2" type="Control" parent="HBoxContainer/VBoxContainer/HBoxContainer" unique_id=456337779]
 custom_minimum_size = Vector2(64, 64)

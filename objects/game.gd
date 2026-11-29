@@ -1,7 +1,7 @@
 extends Control
 
 @export var game:ScrabbleGame
-@onready var player_board:GridContainer = $HBoxContainer/VBoxContainer/Player/PanelContainer/GridContainer
+@onready var player_board: GridContainer = $HBoxContainer/VBoxContainer/PanelContainer/GridContainer
 @onready var shuffle_button:TextureButton = find_child("ShuffleButton")
 @onready var remove_tiles_button:TextureButton = find_child("RemoveTilesButton")
 @onready var hand_container:HBoxContainer = find_child("HandContainer")
