@@ -13,6 +13,7 @@ void vertex() {
 void fragment() {
 	// Called for every pixel the material is visible on.
 	vec2 uv = FRAGCOORD.xy * texture_scale;
+	uv.x += sin(uv.y*PI-TIME*.3)*.1;
 	uv += TIME * texture_scroll_speed;
 	uv = fract(uv);
 	
