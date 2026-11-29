@@ -17,9 +17,9 @@ func _initialize_board() -> void:
 			var coord:Vector2i = Vector2i(x,y)
 			tile.placed.connect(tile_placed.bind(coord))
 			tile.removed.connect(tile_removed.bind(coord))
-			tile.send_to_hand.connect(func(tile:Tile) -> void:
+			tile.send_to_hand.connect(func(tile_data:Tile) -> void:
 				game.player_remove_tile(coord)
-				game.hand.add(tile)
+				game.hand.add(tile_data)
 			)
 	
 	game.board.updated_tiles.connect(func(positions:Array[Vector2i]) -> void:
