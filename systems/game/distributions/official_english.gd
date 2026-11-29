@@ -29,4 +29,4 @@ func _init() -> void:
 		Distribution.Data.new("Y", 2, 4),
 		Distribution.Data.new("Z", 1, 10),
 	]
-	load_word_list("res://assets/word_lists/enable2k.txt")
+	load_word_list("res://assets/word_lists/enable2k-filtered.txt")

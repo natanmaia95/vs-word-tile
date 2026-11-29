@@ -1,0 +1,117 @@
+extends Node
+
+const MUSIC_FOLDER = "res://audio/music/"
+const SFX_FOLDER = "res://audio/sfx/"
+
+var music_player : AudioStreamPlayer
+
+var num_sfx_players = 20
+var sfx_available = []  # The available players.
+var sfx_queue = []  # The queue of sounds to play.
+
+
+## Usage: AudioManager.play_music("Example1.wav")
+func play_music(music_file:String, audio_bus:String = "MUSIC"):
+	var sound_path = MUSIC_FOLDER + music_file
+	if music_player.stream and music_player.stream.resource_path == sound_path:
+		return
+	music_player.stop()
+	music_player.stream = load(sound_path)
+	music_player.bus = audio_bus
+	music_player.play()
+
+func stop_music():
+	music_player.stop()
+
+
+## Usage: AudioManager.play_sfx("Example1.wav")
+func play_sfx(sfx_file:String, audio_bus:String = "SFX"):
+	var sound_path = SFX_FOLDER + sfx_file
+	
+	#if not sound_path.ends_with(".ogg"): # solução temporária enquanto não substituí todas as calls
+	sfx_queue.append([sound_path, audio_bus])
+
+func play_sfx_varied(sfx_file:String, audio_bus:String = "SFX"):
+	var sound_path = SFX_FOLDER + sfx_file
+	sfx_queue.append([sound_path, audio_bus, true])
+
+func play_sfx_random(sfx_list:Array):
+	play_sfx(sfx_list.pick_random())
+
+
+func _ready():
+	self.process_mode = Node.PROCESS_MODE_ALWAYS
+	# Create the pool of AudioStreamPlayer nodes.
+	music_player = AudioStreamPlayer.new()
+	music_player.bus = "MUSIC"
+	add_child(music_player)
+	
+	for i in num_sfx_players:
+		var p = AudioStreamPlayer.new()
+		add_child(p)
+		sfx_available.append(p)
+		p.finished.connect(_on_stream_finished.bind(p))
+		p.bus = "SFX"
+
+
+func _on_stream_finished(stream):
+	# When finished playing a stream, make the player available again.
+	sfx_available.append(stream)
+
+
+func _process(_delta):
+	# Play a queued sound if any players are available.
+	if not sfx_queue.is_empty() and not sfx_available.is_empty():
+		#assert()
+		var sfx_paths = sfx_queue.pop_front()
+		var loaded_sfx = load(sfx_paths[0])
+		if loaded_sfx:
+			#print_debug(loaded_sfx)
+			var stream : AudioStreamPlayer = sfx_available[0]
+			stream.stream = loaded_sfx
+			stream.bus = sfx_paths[1]
+			if (sfx_paths.size() > 2): #randomize pitch
+				stream.pitch_scale = 1.2 - randf()*0.4
+			else:
+				stream.pitch_scale = 1.0
+			stream.play()
+			sfx_available.pop_front()
+		else:
+			printerr("Couldn't load sfx \"%s\"" % sfx_paths[0])
+	#if not sfx_queue.is_empty() and not sfx_available.is_empty():
+		#var front_stream = sfx_available.pop_front()
+		#var queued_sfx = sfx_queue.pop_front()
+		# you can safely throw an error here now
+		#front_stream.stream = load(queued_sfx)
+		#front_stream.play()
+
+
+
+## https://www.youtube.com/watch?v=QgBecUl_lFs
+func install_ui(node:Node):
+	if node is Button:
+		node.mouse_entered.connect(_on_ui_button_hovered.bind(node))
+		node.focus_entered.connect(_on_ui_button_hovered.bind(node))
+		node.pressed.connect(_on_ui_button_pressed.bind(node))
+		#child.pressed.connect(play_sfx.bind("button_pressed"))
+	#elif child is LineEdit etc etc
+	if node is TextEdit or node is LineEdit:
+		node.text_changed.connect(_on_ui_textedit_text_changed.bind(node))
+		# do recursive
+	for child in node.get_children():
+		install_ui(child)
+
+
+func _on_ui_button_hovered(_node:Control):
+	#play_sfx("select2.wav")
+	pass
+	# play click sound
+
+func _on_ui_button_pressed(_node:Control):
+	#play_sfx("select.wav")
+	pass
+	# play click sound
+
+func _on_ui_textedit_text_changed(_node:Control):
+	#play_sfx("text_type.wav")
+	pass
