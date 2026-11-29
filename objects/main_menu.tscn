@@ -36,15 +36,8 @@ font_size = 128
 script/source = "extends RichTextLabel
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	meta_clicked.connect(func(meta:Variant) -> void:
-		#OS.open_with_program()
-		#browser
-		#OS.open_midi_inputs()
-		#open
-		print(\"meta {0} clicked\".format([meta]))
-	)
+	meta_clicked.connect(OS.shell_open)
 "
 
 [node name="MainMenu" type="Control" unique_id=1391181680]
