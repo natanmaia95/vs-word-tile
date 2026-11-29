@@ -15,7 +15,7 @@ const SOLO_RESULTS_PACKED : PackedScene = preload("res://objects/screens/results
 var time_left:int = 60*5 # 5 minute timer. Should this be in game? Maybe, I donno.
 
 func _ready() -> void:
-	#time_left = 10
+	time_left = 5
 	
 	%EndContainer.visible = false
 	game.initialize()
