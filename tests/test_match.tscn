@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://qi7bojmbwijt"]
-
-[ext_resource type="Script" uid="uid://pvqs3irjd6i3" path="res://tests/test_match.gd" id="1_4w0ny"]
-
-[node name="TestMatch" type="Node" unique_id=423055582]
-script = ExtResource("1_4w0ny")
