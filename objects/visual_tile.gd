@@ -5,6 +5,7 @@ const VISUAL_TILE = preload("uid://ds8omu6g4wqyo")
 @warning_ignore("unused_signal")
 signal removed()
 signal placed(tile:Tile)
+signal send_to_hand(tile:Tile)
 
 var _dragged:Tile
 var tile:Tile:
@@ -25,6 +26,10 @@ var is_copy:bool = false
 func _ready() -> void:
 	_update_display()
 	find_parent("Game").child_exiting_tree.connect(_dropped)
+	pressed.connect(func():
+		if tile.placement == Tile.Placement.TEMPORARY:
+			send_to_hand.emit(tile)
+	)
 
 func _dropped(_node:Node) -> void:
 	if _dragged and _dragged.placement == Tile.Placement.DRAGGING:

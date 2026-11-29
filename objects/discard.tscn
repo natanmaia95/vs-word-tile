@@ -26,7 +26,11 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	chew_timer.start()
 
 func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
-	return data is Tile
+	var can_drop:bool = data is Tile
+	var state:AnimationNodeStateMachinePlayback = animation_tree.get(\"parameters/playback\")
+	if can_drop and state.get_current_node() == &\"waiting\" and is_equal_approx(state.get_current_play_position(), state.get_current_length()):
+		state.start(&\"waiting\")
+	return can_drop
 "
 
 [sub_resource type="Animation" id="Animation_k2bm8"]
@@ -140,7 +144,7 @@ advance_expression = "not chewing"
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_3eav7"]
 states/chewing/node = SubResource("AnimationNodeAnimation_idqss")
-states/chewing/position = Vector2(612, 122)
+states/chewing/position = Vector2(593, 101)
 states/waiting/node = SubResource("AnimationNodeAnimation_m0m16")
 states/waiting/position = Vector2(386, 101)
 transitions = ["Start", "waiting", SubResource("AnimationNodeStateMachineTransition_stf07"), "waiting", "chewing", SubResource("AnimationNodeStateMachineTransition_vrsn7"), "chewing", "waiting", SubResource("AnimationNodeStateMachineTransition_e7per")]

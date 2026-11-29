@@ -23,3 +23,7 @@ func add_tile(tile:Tile) -> void:
 
 func get_tile_count() -> int:
 	return _tiles.size()
+
+func fill_from(bag:TileBag) -> void:
+	_tiles.append_array(bag._tiles)
+	changed.emit()
