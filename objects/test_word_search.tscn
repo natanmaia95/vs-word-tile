@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bikfl8ml3a6qn"]
+
+[sub_resource type="GDScript" id="GDScript_smmuu"]
+script/source = "extends Node2D
+
+var distro : Distribution
+var matches : Array[RegExMatch]
+
+func _ready() -> void:
+	distro = OfficialEnglishDistribution.new()
+	
+	var spaces = [\" \", \" \", \"T\", \" \", \" \", \" \", \"L\", \" \"]
+	var hand : Array[String] = [\"A\", \"D\", \"E\", \"L\", \"O\", \"S\", \"T\"]
+	
+	matches = WordSearch.find_matches_for_line(spaces, hand, distro.word_list)
+	var matches_str = matches.map(func(m:RegExMatch): return m.get_string())
+"
+
+[node name="TestWordSearch" type="Node2D" unique_id=1161171667]
+script = SubResource("GDScript_smmuu")

@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="vs-word-tile"
+run/main_scene="uid://dq0md6gmwt511"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Main="*uid://c6e17gs1srwvw"
 
 [display]
 
@@ -21,6 +26,10 @@ window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/canvas_textures/default_texture_filter=1
+
+[global_group]
+
+scene_container="Where to place scenes when transitioning scenes."
 
 [physics]
 

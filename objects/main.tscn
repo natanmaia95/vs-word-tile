@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dq0md6gmwt511"]
+
+[ext_resource type="Script" uid="uid://duy6u8hnrb0ir" path="res://objects/main.gd" id="1_2qr2m"]
+
+[node name="Main" type="Node" unique_id=1199921103]
+script = ExtResource("1_2qr2m")
+
+[node name="SceneContainer" type="Node" parent="." unique_id=1822475062 groups=["scene_container"]]

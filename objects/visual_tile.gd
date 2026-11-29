@@ -24,7 +24,7 @@ var is_copy:bool = false
 
 func _ready() -> void:
 	_update_display()
-	find_parent("MockUI").child_exiting_tree.connect(_dropped)
+	find_parent("Game").child_exiting_tree.connect(_dropped)
 
 func _dropped(_node:Node) -> void:
 	if _dragged and _dragged.placement == Tile.Placement.DRAGGING:

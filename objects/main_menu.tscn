@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://d0ly2ci6s0ka4"]
+
+[sub_resource type="GDScript" id="GDScript_57rgk"]
+script/source = "extends Control
+const GAME = preload(\"uid://xq3x136vosno\")
+
+@onready var play_button: Button = $VBoxContainer/PlayButton
+
+func _ready() -> void:
+	play_button.pressed.connect(func() -> void:
+		Main.set_scene(GAME.instantiate())
+	)
+"
+
+[node name="MainMenu" type="Control" unique_id=290334858]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_57rgk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1368289198]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=1607652520]
+layout_mode = 2
+text = "Play"
