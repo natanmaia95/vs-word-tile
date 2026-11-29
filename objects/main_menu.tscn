@@ -32,6 +32,21 @@ expand_margin_top = 1180.0
 [sub_resource type="LabelSettings" id="LabelSettings_57rgk"]
 font_size = 128
 
+[sub_resource type="GDScript" id="GDScript_tboss"]
+script/source = "extends RichTextLabel
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	meta_clicked.connect(func(meta:Variant) -> void:
+		#OS.open_with_program()
+		#browser
+		#OS.open_midi_inputs()
+		#open
+		print(\"meta {0} clicked\".format([meta]))
+	)
+"
+
 [node name="MainMenu" type="Control" unique_id=1391181680]
 layout_mode = 3
 anchors_preset = 15
@@ -82,9 +97,10 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/normal_font_size = 48
 bbcode_enabled = true
-text = "A game by [color=#4ae3bf][url=https://nate-the-bard.itch.io]Nat[/url][/color] & [color=#4ae3bf][url=caaz.me]Caaz[/url][/color]"
+text = "A game by [color=#4ae3bf][url=https://nate-the-bard.itch.io]Nat[/url][/color] & [color=#4ae3bf][url=https://caaz.me]Caaz[/url][/color]"
 fit_content = true
 vertical_alignment = 2
+script = SubResource("GDScript_tboss")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1368289198]
 layout_mode = 2
