@@ -60,19 +60,31 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Panel" type="PanelContainer" parent="MarginContainer/HBoxContainer/MarginContainer" unique_id=1964080808]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer/MarginContainer" unique_id=1302227970]
+layout_mode = 2
+
+[node name="Panel" type="PanelContainer" parent="MarginContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=1964080808]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_57rgk")
 
-[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/MarginContainer/Panel" unique_id=223749225]
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/MarginContainer/VBoxContainer/Panel" unique_id=223749225]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
 text = "Legally Distinct
 Word Tile Game"
 label_settings = SubResource("LabelSettings_57rgk")
+
+[node name="Label2" type="RichTextLabel" parent="MarginContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=609112355]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 48
+bbcode_enabled = true
+text = "A game by Nat & Caaz"
+fit_content = true
+vertical_alignment = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1368289198]
 layout_mode = 2
