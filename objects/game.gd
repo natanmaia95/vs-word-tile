@@ -12,11 +12,11 @@ const SOLO_RESULTS_PACKED : PackedScene = preload("res://objects/screens/results
 @onready var tiles_label:Label = find_child("TilesLeft")
 @onready var game_time:Timer = find_child("GameTimer")
 @onready var discard:Control = find_child("Discard")
-var time_left:int = 60*5 # 5 minute timer. Should this be in game? Maybe, I donno.
+var time_left:int = 60*3 # 5 minute timer. Should this be in game? Maybe, I donno.
 
 func _ready() -> void:
 	game = ScrabbleGame.new()
-	time_left = 15
+	#time_left = 15
 	
 	%EndContainer.visible = false
 	game.initialize()

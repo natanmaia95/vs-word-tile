@@ -4,11 +4,15 @@
 script/source = "extends Control
 const GAME = preload(\"uid://xq3x136vosno\")
 
-@onready var play_button: Button = %PlayButton
-
 func _ready() -> void:
-	play_button.pressed.connect(func() -> void:
+	%PlayButton.pressed.connect(func() -> void:
 		Main.set_scene(GAME.instantiate())
+	)
+	%HowToPlayButton.pressed.connect(func() -> void:
+		%HowToPlay.show()
+	)
+	%CloseHelp.pressed.connect(func() -> void:
+		%HowToPlay.hide()
 	)
 "
 
@@ -159,6 +163,22 @@ corner_radius_top_left = 32
 expand_margin_right = 935.0
 expand_margin_bottom = 630.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_34j0k"]
+content_margin_left = 32.0
+content_margin_top = 32.0
+content_margin_right = 32.0
+content_margin_bottom = 32.0
+bg_color = Color(0.11764706, 0.101960786, 0.1254902, 1)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(0.3647059, 0.31764707, 0.84313726, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
 [node name="MainMenu" type="Control" unique_id=1391181680]
 layout_mode = 3
 anchors_preset = 15
@@ -291,3 +311,34 @@ visible = false
 layout_mode = 2
 text = "Quit
 "
+
+[node name="HowToPlay" type="PanelContainer" parent="MarginContainer" unique_id=1418723760]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_34j0k")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HowToPlay" unique_id=781712788]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/HowToPlay/VBoxContainer" unique_id=2070156647]
+custom_maximum_size = Vector2(960, -1)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 42
+bbcode_enabled = true
+text = "[color=#4ae3bf]Score points[/color] by creating words on the board
+
+Discard tiles by feeding them to [color=d14d5a]the monster[/color]
+
+Your final score is [color=#4ae3bf]points[/color] - [color=d14d5a]discarded tiles[/color]"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="CloseHelp" type="Button" parent="MarginContainer/HowToPlay/VBoxContainer" unique_id=2041738869]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Close"
