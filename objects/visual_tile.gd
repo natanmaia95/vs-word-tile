@@ -27,7 +27,7 @@ func _ready() -> void:
 	_update_display()
 	find_parent("Game").child_exiting_tree.connect(_dropped)
 	pressed.connect(func():
-		if tile.placement == Tile.Placement.TEMPORARY:
+		if tile and tile.placement == Tile.Placement.TEMPORARY:
 			send_to_hand.emit(tile)
 	)
 

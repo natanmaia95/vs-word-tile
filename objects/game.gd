@@ -15,7 +15,8 @@ const SOLO_RESULTS_PACKED : PackedScene = preload("res://objects/screens/results
 var time_left:int = 60*5 # 5 minute timer. Should this be in game? Maybe, I donno.
 
 func _ready() -> void:
-	time_left = 5
+	game = ScrabbleGame.new()
+	time_left = 15
 	
 	%EndContainer.visible = false
 	game.initialize()
@@ -34,7 +35,7 @@ func _ready() -> void:
 		game.hand.add_bulk(temp_tiles.values())
 	)
 	game.score_updated.connect(func(score:int) -> void:
-		score_label.text = "Score\n%05d" % score
+		score_label.text = "Score\n%d" % score
 	)
 	game_time.start()
 	game_time.timeout.connect(func() -> void:
@@ -47,6 +48,9 @@ func _ready() -> void:
 	)
 	game.bag.changed.connect(update_tile_count)
 	update_tile_count()
+	discard.discarded.connect(func(tile:Tile) -> void:
+		game.discards += tile.points
+	)
 	discard.done.connect(func() -> void:
 		game.draw_tiles()
 	)

@@ -1,4 +1,6 @@
 extends Control
+var GAME = load("uid://xq3x136vosno")
+var MAIN_MENU = load("uid://d0ly2ci6s0ka4")
 
 var games : Array = []
 
@@ -9,6 +11,13 @@ func _ready() -> void:
 	var game = games.get(0)
 	if not game: return
 	
-	$LabelTest.text = "SCORE: %04d" % [game.score]
+	%RawScore.text = "%d" % [game.score]
+	%Discards.text = "%d" % [-game.discards]
+	%TotalScore.text = "%d" % [game.score-game.discards]
 	
-	pass
+	%Replay.pressed.connect(func() -> void:
+		Main.set_scene(GAME.instantiate())
+	)
+	%Menu.pressed.connect(func() -> void:
+		Main.set_scene(MAIN_MENU.instantiate())
+	)

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://xq3x136vosno"]
 
 [ext_resource type="Script" uid="uid://di0rxjrfdro8x" path="res://objects/game.gd" id="1_e8ttj"]
-[ext_resource type="Script" uid="uid://b5j70waqhkg5e" path="res://systems/game/scrabble_game.gd" id="2_j8nmm"]
 [ext_resource type="Script" uid="uid://dvvie1la145uy" path="res://objects/board_container.gd" id="3_e8ttj"]
 [ext_resource type="PackedScene" uid="uid://b646mquj1yh2w" path="res://objects/shuffle_button.tscn" id="4_ybxma"]
 [ext_resource type="Script" uid="uid://ca3xkh0stq2ih" path="res://objects/hand_container.gd" id="5_kacia"]
@@ -9,10 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://cnle4as37kyhs" path="res://objects/remove_tiles_button.tscn" id="7_sgr4g"]
 [ext_resource type="PackedScene" uid="uid://ciar7qoqyn7yg" path="res://objects/discard.tscn" id="8_lokvj"]
 [ext_resource type="LabelSettings" uid="uid://cj1bi2xi37scb" path="res://resources/chonky_label.tres" id="9_e8ttj"]
-
-[sub_resource type="Resource" id="Resource_jgpj5"]
-script = ExtResource("2_j8nmm")
-metadata/_custom_type_script = "uid://b5j70waqhkg5e"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3eav7"]
 bg_color = Color(0.11764706, 0.101960786, 0.1254902, 1)
@@ -47,6 +42,107 @@ corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
 expand_margin_top = 12.0
 expand_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e8ttj"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 32.0
+content_margin_bottom = 32.0
+bg_color = Color(0.11764706, 0.101960786, 0.1254902, 1)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(0.3647059, 0.31764707, 0.84313726, 1)
+corner_radius_top_right = 32
+corner_radius_bottom_right = 96
+corner_radius_bottom_left = 32
+expand_margin_left = 2175.0
+expand_margin_top = 1180.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j8nmm"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 32.0
+content_margin_bottom = 32.0
+bg_color = Color(0.11764706, 0.101960786, 0.1254902, 1)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(0.56078434, 0.2627451, 0.7764706, 1)
+corner_radius_top_right = 32
+corner_radius_bottom_right = 64
+corner_radius_bottom_left = 32
+expand_margin_left = 2175.0
+expand_margin_top = 1180.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k6kss"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 25.0
+content_margin_bottom = 22.0
+bg_color = Color(0.11764706, 0.101960786, 0.1254902, 1)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(0.8745098, 0.30980393, 0.8039216, 1)
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+expand_margin_left = 2175.0
+expand_margin_top = 1180.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ybxma"]
+content_margin_left = 32.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 32.0
+bg_color = Color(0.11764706, 0.101960786, 0.1254902, 1)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(0.3647059, 0.31764707, 0.84313726, 1)
+corner_radius_top_right = 32
+corner_radius_bottom_right = 96
+corner_radius_bottom_left = 96
+expand_margin_top = 1580.0
+expand_margin_right = 630.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kacia"]
+content_margin_left = 32.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 32.0
+bg_color = Color(0.11764706, 0.101960786, 0.1254902, 1)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(0.56078434, 0.2627451, 0.7764706, 1)
+corner_radius_top_right = 32
+corner_radius_bottom_right = 64
+corner_radius_bottom_left = 64
+expand_margin_top = 1490.0
+expand_margin_right = 905.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y044q"]
+content_margin_left = 32.0
+content_margin_top = 0.0
+content_margin_bottom = 20.0
+bg_color = Color(0.11764706, 0.101960786, 0.1254902, 1)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(0.8745098, 0.30980393, 0.8039216, 1)
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+expand_margin_top = 1555.0
+expand_margin_right = 1120.0
 
 [sub_resource type="Animation" id="Animation_e8ttj"]
 length = 0.001
@@ -165,7 +261,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_e8ttj")
-game = SubResource("Resource_jgpj5")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=276797559]
 layout_mode = 1
@@ -265,34 +360,74 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="Score" type="Label" parent="MarginContainer" unique_id=957491605]
+[node name="Panel3" type="PanelContainer" parent="MarginContainer" unique_id=281723837]
 layout_mode = 2
 size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_e8ttj")
+
+[node name="Panel4" type="PanelContainer" parent="MarginContainer/Panel3" unique_id=2090051902]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_j8nmm")
+
+[node name="Panel" type="PanelContainer" parent="MarginContainer/Panel3/Panel4" unique_id=695133404]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_k6kss")
+
+[node name="Score" type="Label" parent="MarginContainer/Panel3/Panel4/Panel" unique_id=957491605]
+layout_mode = 2
+size_flags_horizontal = 8
 size_flags_vertical = 0
 text = "Score
 0"
 label_settings = ExtResource("9_e8ttj")
-
-[node name="GameTimeLabel" type="Label" parent="MarginContainer" unique_id=1885838529]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 0
-text = "Time
-05:00"
-label_settings = ExtResource("9_e8ttj")
 horizontal_alignment = 2
 
 [node name="TilesLeft" type="Label" parent="MarginContainer" unique_id=1765183543]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 text = "Tiles
 0"
 label_settings = ExtResource("9_e8ttj")
-horizontal_alignment = 2
+
+[node name="Panel4" type="PanelContainer" parent="MarginContainer" unique_id=1789500705]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ybxma")
+
+[node name="Panel4" type="PanelContainer" parent="MarginContainer/Panel4" unique_id=756816890]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kacia")
+
+[node name="Panel" type="PanelContainer" parent="MarginContainer/Panel4/Panel4" unique_id=1959596895]
+custom_minimum_size = Vector2(150, 0)
+custom_maximum_size = Vector2(150, -1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_y044q")
+
+[node name="GameTimeLabel" type="Label" parent="MarginContainer/Panel4/Panel4/Panel" unique_id=1885838529]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+offset_transform_enabled = true
+text = "Time
+05:00"
+label_settings = ExtResource("9_e8ttj")
 
 [node name="EndContainer" type="MarginContainer" parent="." unique_id=1501648550]
 unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

@@ -7,6 +7,7 @@ var score:int = 0:
 		score = new
 		score_updated.emit(score)
 
+var discards:int = 0
 var hand:Hand
 var bag : TileBag
 var board : TileBoard

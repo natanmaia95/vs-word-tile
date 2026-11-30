@@ -2,6 +2,30 @@
 
 [ext_resource type="Script" uid="uid://dym4k1wxcxy5p" path="res://objects/screens/results/solo_result_screen.gd" id="1_4qfxa"]
 [ext_resource type="LabelSettings" uid="uid://cj1bi2xi37scb" path="res://resources/chonky_label.tres" id="2_xnpmp"]
+[ext_resource type="FontFile" uid="uid://bv5tv5405slr1" path="res://fonts/Torque Sense.otf" id="3_ofmwq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_snqyi"]
+content_margin_left = 64.0
+content_margin_top = 64.0
+content_margin_right = 64.0
+content_margin_bottom = 64.0
+bg_color = Color(0.11764706, 0.101960786, 0.1254902, 1)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(0.8745098, 0.30980393, 0.8039216, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_ip8pb"]
+font = ExtResource("3_ofmwq")
+font_size = 142
+font_color = Color(0.9647059, 0.9843137, 0.8509804, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3eav7"]
 
 [node name="SoloResultScreen" type="Control" unique_id=604381763]
 layout_mode = 3
@@ -12,11 +36,87 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_4qfxa")
 
-[node name="LabelTest" type="Label" parent="." unique_id=1214295396]
-layout_mode = 0
-offset_left = 10.0
-offset_top = 5.0
-offset_right = 50.0
-offset_bottom = 24.0
-text = "Score: 0000"
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1038271000]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_snqyi")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1656915119]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=733965055]
+layout_mode = 2
+text = "Final Score"
 label_settings = ExtResource("2_xnpmp")
+
+[node name="TotalScore" type="Label" parent="PanelContainer/VBoxContainer" unique_id=360439482]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+label_settings = SubResource("LabelSettings_ip8pb")
+
+[node name="HBoxContainer2" type="GridContainer" parent="PanelContainer/VBoxContainer" unique_id=1983238131]
+layout_mode = 2
+theme_override_constants/h_separation = 64
+columns = 2
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer2" unique_id=861922524]
+layout_mode = 2
+text = "Raw Score"
+label_settings = ExtResource("2_xnpmp")
+
+[node name="RawScore" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer2" unique_id=1658175618]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0"
+label_settings = ExtResource("2_xnpmp")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer2" unique_id=1461292691]
+layout_mode = 2
+text = "Discards"
+label_settings = ExtResource("2_xnpmp")
+
+[node name="Discards" type="Label" parent="PanelContainer/VBoxContainer/HBoxContainer2" unique_id=1508074223]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "-0"
+label_settings = ExtResource("2_xnpmp")
+horizontal_alignment = 2
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/VBoxContainer" unique_id=823534827]
+layout_mode = 2
+theme_override_constants/separation = 32
+theme_override_styles/separator = SubResource("StyleBoxEmpty_3eav7")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/VBoxContainer" unique_id=484370914]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Replay" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=9329596]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Replay"
+
+[node name="Menu" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=212356211]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Menu"
+
+[node name="Quit" type="Button" parent="PanelContainer/VBoxContainer/HBoxContainer" unique_id=1540284140]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Quit"
